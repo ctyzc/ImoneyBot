@@ -1,0 +1,7 @@
+# Только для локальной разработки: скопируйте в .dev.vars (файл в .gitignore).
+# Production-значения хранятся исключительно в Cloudflare Secrets.
+APP_ENV=development
+DEV_AUTH=1
+BOT_TOKEN=000000:LOCAL_DEV_ONLY
+WEBHOOK_SECRET=local-dev-webhook-secret
+SESSION_SECRET=local-dev-session-secret-at-least-32-chars

@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Имена отличаются от проекта Codex (imoney): в одном аккаунте Cloudflare одинаковое имя перезаписало бы чужой Worker.
+  "name": "imoney-claude",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "imoney-claude",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    // Имя бота без @. Нужно для ссылок-приглашений t.me/<бот>?startapp=...
+    "BOT_USERNAME": "YOUR_BOT_USERNAME"
+  },
+  // Ежедневная очистка служебных таблиц и удалённых поездок. Cron входит в бесплатный тариф.
+  "triggers": { "crons": ["17 3 * * *"] }
+}
